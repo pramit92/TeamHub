@@ -1,0 +1,76 @@
+<app-page-header title="Projects" subtitle="Everything your teams are working on.">
+  <div actions>
+    <a *appHasRole="['admin', 'manager']" class="btn btn--primary" routerLink="new">
+      <app-icon name="plus" [size]="16" /> New project
+    </a>
+  </div>
+</app-page-header>
+
+<div class="toolbar">
+  <app-search-input [value]="search()" (valueChange)="setSearch($event)" placeholder="Search by name, key or tag…" />
+
+  <div class="chips" role="tablist" aria-label="Filter by status">
+    @for (s of statuses; track s) {
+      <button type="button" class="chip" role="tab" [class.chip--active]="statusFilter() === s" [attr.aria-selected]="statusFilter() === s" (click)="setStatus(s)">
+        {{ s === 'all' ? 'All' : (s | label) }} <span class="count">{{ countFor(s) }}</span>
+      </button>
+    }
+  </div>
+
+  <span class="spacer"></span>
+
+  <select class="select" style="width: auto" [value]="sortBy()" (change)="setSort($any($event.target).value)" aria-label="Sort by">
+    <option value="name">Sort: Name</option>
+    <option value="dueDate">Sort: Due date</option>
+    <option value="createdAt">Sort: Created</option>
+  </select>
+
+  <div class="flex">
+    <button type="button" class="btn-icon" [class.chip--active]="view() === 'grid'" (click)="view.set('grid')" appTooltip="Grid view">
+      <app-icon name="grid" />
+    </button>
+    <button type="button" class="btn-icon" [class.chip--active]="view() === 'list'" (click)="view.set('list')" appTooltip="List view">
+      <app-icon name="list" />
+    </button>
+  </div>
+</div>
+
+@if (filtered().length) {
+  @switch (view()) {
+    @case ('grid') {
+      <div class="grid grid--cards">
+        @for (project of filtered(); track project.id) {
+          <app-project-card [project]="project" />
+        }
+      </div>
+    }
+    @case ('list') {
+      <div class="card table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Key</th><th>Name</th><th>Status</th><th>Tags</th><th>Due</th></tr>
+          </thead>
+          <tbody>
+            @for (project of filtered(); track project.id) {
+              <tr>
+                <td><strong [style.color]="project.color">{{ project.key }}</strong></td>
+                <td><a [routerLink]="[project.id]">{{ project.name }}</a></td>
+                <td><span class="badge badge--{{ project.status }}">{{ project.status | label }}</span></td>
+                <td>
+                  @for (tag of project.tags; track tag) {
+                    <span class="tag">{{ tag }}</span>&nbsp;
+                  }
+                </td>
+                <td>{{ project.dueDate }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+} @else {
+  <app-empty-state icon="folder" title="No projects found" message="Try a different search term or status filter.">
+    <button type="button" class="btn" (click)="setSearch(''); setStatus('all')">Clear filters</button>
+  </app-empty-state>
+}

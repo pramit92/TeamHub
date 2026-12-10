@@ -1,0 +1,55 @@
+// Design tokens exposed as CSS custom properties (runtime themable).
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-soft: #eef2ff;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #0ea5e9;
+
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-muted: #f1f3f9;
+  --border: #e3e6ef;
+  --text: #1c2033;
+  --text-muted: #6b7189;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 8%);
+  --shadow-lg: 0 12px 32px -8px rgb(16 24 40 / 18%);
+  --focus-ring: 0 0 0 3px rgb(99 102 241 / 25%);
+
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 72px;
+  --topbar-height: 60px;
+  --space: 1rem;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --primary-soft: rgb(129 140 248 / 14%);
+
+  --bg: #0f1220;
+  --surface: #171a2b;
+  --surface-muted: #20243a;
+  --border: #2b3050;
+  --text: #e6e8f2;
+  --text-muted: #9aa0bd;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-lg: 0 16px 40px -8px rgb(0 0 0 / 60%);
+
+  color-scheme: dark;
+}
+
+.compact {
+  --space: 0.7rem;
+  font-size: 14px;
+}

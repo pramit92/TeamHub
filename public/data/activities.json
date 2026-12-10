@@ -1,0 +1,98 @@
+[
+  {
+    "id": "a1",
+    "type": "status_changed",
+    "userId": "u3",
+    "projectId": "p1",
+    "message": "moved WEB-3 to In review",
+    "createdAt": "2026-12-10T16:20:00.000Z"
+  },
+  {
+    "id": "a2",
+    "type": "comment",
+    "userId": "u6",
+    "projectId": "p1",
+    "message": "commented on WEB-4 \"Contrast issues logged in the audit sheet\"",
+    "createdAt": "2026-12-10T12:05:00.000Z"
+  },
+  {
+    "id": "a3",
+    "type": "task_created",
+    "userId": "u1",
+    "projectId": "p3",
+    "message": "created API-4 \"Usage metrics schema\"",
+    "createdAt": "2026-12-04T09:40:00.000Z"
+  },
+  {
+    "id": "a4",
+    "type": "status_changed",
+    "userId": "u5",
+    "projectId": "p4",
+    "message": "moved ANL-4 to In review",
+    "createdAt": "2026-12-09T14:10:00.000Z"
+  },
+  {
+    "id": "a5",
+    "type": "project_created",
+    "userId": "u1",
+    "projectId": "p3",
+    "message": "created project Public API Platform",
+    "createdAt": "2026-12-01T08:00:00.000Z"
+  },
+  {
+    "id": "a6",
+    "type": "status_changed",
+    "userId": "u8",
+    "projectId": "p4",
+    "message": "moved ANL-3 to Done",
+    "createdAt": "2026-11-15T17:45:00.000Z"
+  },
+  {
+    "id": "a7",
+    "type": "task_updated",
+    "userId": "u2",
+    "projectId": "p1",
+    "message": "updated WEB-5",
+    "createdAt": "2026-12-08T11:30:00.000Z"
+  },
+  {
+    "id": "a8",
+    "type": "status_changed",
+    "userId": "u7",
+    "projectId": "p6",
+    "message": "moved OPS-4 to Done",
+    "createdAt": "2026-11-12T15:00:00.000Z"
+  },
+  {
+    "id": "a9",
+    "type": "project_updated",
+    "userId": "u7",
+    "projectId": "p6",
+    "message": "updated project Cloud Migration",
+    "createdAt": "2026-11-15T18:00:00.000Z"
+  },
+  {
+    "id": "a10",
+    "type": "comment",
+    "userId": "u4",
+    "projectId": "p2",
+    "message": "commented on MOB-5 \"Updated illustrations are in Figma\"",
+    "createdAt": "2026-12-09T10:15:00.000Z"
+  },
+  {
+    "id": "a11",
+    "type": "status_changed",
+    "userId": "u3",
+    "projectId": "p2",
+    "message": "moved MOB-5 to In review",
+    "createdAt": "2026-12-09T18:25:00.000Z"
+  },
+  {
+    "id": "a12",
+    "type": "task_created",
+    "userId": "u1",
+    "projectId": "p2",
+    "message": "created MOB-7 \"App store assets\"",
+    "createdAt": "2026-12-01T13:00:00.000Z"
+  }
+]

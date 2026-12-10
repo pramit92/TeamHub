@@ -1,0 +1,174 @@
+<app-page-header
+  [title]="isEdit() ? 'Edit project' : 'New project'"
+  [subtitle]="isEdit() ? 'Update workspace details, timeline and members.' : 'Set up a new project for your team.'"
+>
+  <a
+    breadcrumb
+    [routerLink]="isEdit() ? ['/projects', project()!.id] : ['/projects']"
+    class="breadcrumb text-sm"
+  >
+    <app-icon name="arrow-left" [size]="14" /> {{ isEdit() ? project()!.name : 'Projects' }}
+  </a>
+</app-page-header>
+
+<form class="card project-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="form-grid">
+    <div class="field">
+      <label for="name">Project name</label>
+      <input
+        id="name"
+        class="input"
+        type="text"
+        formControlName="name"
+        placeholder="e.g. Customer Portal"
+        appAutofocus
+      />
+      <app-field-error [control]="form.controls.name" label="Project name" />
+    </div>
+
+    <div class="field">
+      <label for="key">
+        Project key
+        @if (keyStatus() === 'PENDING') {
+          <span class="muted text-xs"> · checking availability…</span>
+        }
+      </label>
+      <input
+        id="key"
+        class="input"
+        type="text"
+        formControlName="key"
+        placeholder="e.g. PORT"
+        maxlength="6"
+        (input)="onKeyInput($event)"
+      />
+      <app-field-error [control]="form.controls.key" label="Project key" />
+    </div>
+
+    <div class="field field--full">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        class="textarea"
+        formControlName="description"
+        placeholder="What is the goal and scope of this project?"
+      ></textarea>
+      <app-field-error [control]="form.controls.description" label="Description" />
+    </div>
+
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" class="select" formControlName="status">
+        @for (s of statuses; track s) {
+          <option [value]="s">{{ s | label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="ownerId">Project owner</label>
+      <select id="ownerId" class="select" formControlName="ownerId">
+        @for (u of users.sortedByName(); track u.id) {
+          <option [value]="u.id">{{ u.name }} ({{ u.title }})</option>
+        }
+      </select>
+      <app-field-error [control]="form.controls.ownerId" label="Owner" />
+    </div>
+
+    <div class="field">
+      <label for="startDate">Start date</label>
+      <input id="startDate" class="input" type="date" formControlName="startDate" />
+      <app-field-error [control]="form.controls.startDate" label="Start date" />
+    </div>
+
+    <div class="field">
+      <label for="dueDate">Due date</label>
+      <input id="dueDate" class="input" type="date" formControlName="dueDate" />
+      <app-field-error [control]="form.controls.dueDate" label="Due date" />
+      @if (dateRangeError()) {
+        <p class="field-error" role="alert">Due date must be on or after the start date.</p>
+      }
+    </div>
+
+    <div class="field field--full">
+      <span class="field__label">Accent color</span>
+      <div class="swatches" role="radiogroup" aria-label="Project accent color">
+        @for (c of colors; track c) {
+          <button
+            type="button"
+            class="swatch"
+            [style.background]="c"
+            [class.swatch--selected]="form.controls.color.value === c"
+            [attr.aria-label]="'Color ' + c"
+            [attr.aria-checked]="form.controls.color.value === c"
+            role="radio"
+            (click)="form.controls.color.setValue(c); form.controls.color.markAsDirty()"
+          >
+            @if (form.controls.color.value === c) {
+              <app-icon name="check" [size]="14" />
+            }
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="field field--full">
+      <span class="field__label">Team members</span>
+      <div class="member-picker">
+        @for (u of users.sortedByName(); track u.id) {
+          <button
+            type="button"
+            class="member-chip"
+            [class.member-chip--selected]="isMemberSelected(u.id)"
+            (click)="toggleMember(u.id)"
+          >
+            <app-avatar [name]="u.name" [color]="u.avatarColor" size="xs" />
+            <span>{{ u.name }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="field field--full">
+      <label for="tagInput">Tags</label>
+      <div class="tag-editor">
+        <input
+          id="tagInput"
+          class="input"
+          type="text"
+          placeholder="Add a tag and press Enter…"
+          [value]="tagDraft()"
+          (input)="tagDraft.set($any($event.target).value)"
+          (keydown.enter)="$event.preventDefault(); addTag()"
+        />
+        <button type="button" class="btn" (click)="addTag()">Add</button>
+      </div>
+      @if (tagsArray.length) {
+        <div class="chips" formArrayName="tags">
+          @for (ctrl of tagsArray.controls; track $index) {
+            <span class="chip chip--active">
+              {{ ctrl.value }}
+              <button
+                type="button"
+                class="tag-remove"
+                (click)="removeTag($index)"
+                [attr.aria-label]="'Remove tag ' + ctrl.value"
+              >
+                <app-icon name="x" [size]="12" />
+              </button>
+            </span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <a class="btn btn--ghost" [routerLink]="isEdit() ? ['/projects', project()!.id] : ['/projects']">
+      Cancel
+    </a>
+    <button type="submit" class="btn btn--primary" [disabled]="keyStatus() === 'PENDING'">
+      {{ isEdit() ? 'Save changes' : 'Create project' }}
+    </button>
+  </div>
+</form>

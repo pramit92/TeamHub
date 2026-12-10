@@ -1,0 +1,84 @@
+<app-page-header title="Team" subtitle="Directory of everyone in your workspace.">
+</app-page-header>
+
+<div class="toolbar">
+  <app-search-input [(value)]="search" placeholder="Search by name, title or skill…" />
+
+  <div class="chips" role="tablist" aria-label="Filter by department">
+    <button
+      type="button"
+      class="chip"
+      role="tab"
+      [class.chip--active]="department() === 'all'"
+      (click)="department.set('all')"
+    >
+      All departments
+    </button>
+    @for (dept of users.departments(); track dept) {
+      <button
+        type="button"
+        class="chip"
+        role="tab"
+        [class.chip--active]="department() === dept"
+        (click)="department.set(dept)"
+      >
+        {{ dept }}
+      </button>
+    }
+  </div>
+
+  <span class="spacer"></span>
+
+  <select
+    class="select"
+    style="width: auto"
+    [value]="role()"
+    (change)="setRole($any($event.target).value)"
+    aria-label="Filter by role"
+  >
+    <option value="all">All roles</option>
+    @for (r of roles; track r) {
+      <option [value]="r">{{ r | label }}</option>
+    }
+  </select>
+</div>
+
+@if (filtered().length) {
+  <div class="grid grid--cards">
+    @for (member of filtered(); track member.id) {
+      <a class="card member-card" [routerLink]="['/team', member.id]">
+        <div class="member-card__head">
+          <app-avatar [name]="member.name" [color]="member.avatarColor" size="md" />
+          <div class="member-card__id">
+            <h3>{{ member.name }}</h3>
+            <p class="muted text-xs">{{ member.title }} · {{ member.department }}</p>
+          </div>
+          <app-badge [value]="member.role" />
+        </div>
+
+        <div class="member-card__info muted text-xs">
+          <span class="flex"><app-icon name="mail" [size]="13" /> {{ member.email }}</span>
+          <span class="flex"><app-icon name="pin" [size]="13" /> {{ member.location }}</span>
+        </div>
+
+        <div class="chips">
+          @for (skill of member.skills; track skill) {
+            <span class="tag">{{ skill }}</span>
+          }
+        </div>
+
+        <div class="member-card__footer text-xs muted">
+          <span>{{ openCount(member.id) }} open tasks</span>
+          <span class="spacer"></span>
+          <span>View profile →</span>
+        </div>
+      </a>
+    }
+  </div>
+} @else {
+  <app-empty-state icon="users" title="No team members found" message="Try adjusting your filters.">
+    <button type="button" class="btn" (click)="search.set(''); department.set('all'); role.set('all')">
+      Clear filters
+    </button>
+  </app-empty-state>
+}

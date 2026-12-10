@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ToastContainer } from '@shared/components/toast-container/toast-container';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
-  templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterOutlet, ToastContainer],
+  template: `
+    <a class="sr-only" href="#main">Skip to content</a>
+    <router-outlet />
+    <app-toast-container />
+  `,
 })
-export class App {
-  protected readonly title = signal('teamhub');
-}
+export class App {}

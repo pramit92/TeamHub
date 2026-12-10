@@ -1,0 +1,57 @@
+<app-page-header [title]="greeting() + ', ' + firstName() + ' 👋'" subtitle="Here's what's happening across your workspace.">
+  <div actions>
+    <a class="btn" routerLink="/board"><app-icon name="board" [size]="16" /> Open board</a>
+    <a *appHasRole="['admin', 'manager']" class="btn btn--primary" routerLink="/projects/new">
+      <app-icon name="plus" [size]="16" /> New project
+    </a>
+  </div>
+</app-page-header>
+
+<section class="grid grid--stats">
+  <app-stat-card label="Active projects" [value]="projects.active().length" [hint]="projects.count() + ' total'" icon="folder" accent="#6366f1" />
+  <app-stat-card label="Open tasks" [value]="tasks.open().length" [hint]="completionRate() + '% completed overall'" icon="board" accent="#0ea5e9" />
+  <app-stat-card label="Overdue" [value]="tasks.overdue().length" hint="Needs attention" icon="alert" accent="#ef4444" />
+  <app-stat-card label="Team members" [value]="users.count()" [hint]="users.departments().length + ' departments'" icon="users" accent="#10b981" />
+</section>
+
+<section class="grid grid--dashboard mt">
+  <div class="stack">
+    <div class="card">
+      <div class="card__header"><h2>My open tasks</h2></div>
+      <app-my-tasks />
+    </div>
+
+    <div class="card">
+      <div class="card__header">
+        <h2>Project progress</h2>
+        <a routerLink="/projects" class="text-sm">View all</a>
+      </div>
+      <!-- Deferred: the widget's code is split into its own chunk and loaded when scrolled into view -->
+      @defer (on viewport) {
+        <app-project-progress />
+      } @placeholder {
+        <app-skeleton [count]="4" [height]="22" />
+      }
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="card">
+      <div class="card__header"><h2>Tasks by status</h2></div>
+      @defer (on idle) {
+        <app-status-chart />
+      } @placeholder (minimum 200ms) {
+        <app-skeleton [count]="1" [height]="160" />
+      }
+    </div>
+
+    <div class="card">
+      <div class="card__header"><h2>Recent activity</h2></div>
+      @defer (on viewport; prefetch on idle) {
+        <app-activity-feed [activities]="recentActivity()" />
+      } @placeholder {
+        <app-skeleton [count]="5" />
+      }
+    </div>
+  </div>
+</section>

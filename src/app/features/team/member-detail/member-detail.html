@@ -1,0 +1,89 @@
+@if (member(); as m) {
+  <app-page-header [title]="m.name" [subtitle]="m.title + ' · ' + m.department">
+    <a breadcrumb routerLink="/team" class="breadcrumb text-sm">
+      <app-icon name="arrow-left" [size]="14" /> Team
+    </a>
+  </app-page-header>
+
+  <section class="card profile-hero">
+    <app-avatar [name]="m.name" [color]="m.avatarColor" size="lg" />
+    <div class="profile-hero__info">
+      <div class="flex">
+        <h2>{{ m.name }}</h2>
+        <app-badge [value]="m.role" />
+      </div>
+      <div class="profile-hero__meta muted text-sm">
+        <span class="flex"><app-icon name="mail" [size]="15" /> {{ m.email }}</span>
+        <span class="flex"><app-icon name="pin" [size]="15" /> {{ m.location }}</span>
+        <span class="flex"><app-icon name="calendar" [size]="15" /> Joined {{ m.joinedAt | date: 'MMM y' }}</span>
+      </div>
+      <div class="chips">
+        @for (skill of m.skills; track skill) {
+          <span class="tag">{{ skill }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid--stats mt">
+    <app-stat-card label="Open tasks" [value]="openTasks().length" icon="board" accent="#0ea5e9" />
+    <app-stat-card label="Completed tasks" [value]="completedTasks().length" icon="check" accent="#10b981" />
+    <app-stat-card label="Projects" [value]="memberProjects().length" icon="folder" accent="#6366f1" />
+  </section>
+
+  <section class="grid grid--2 mt">
+    <div class="card">
+      <div class="card__header"><h3>Assigned tasks</h3></div>
+      @if (memberTasks().length) {
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Task</th><th>Priority</th><th>Status</th><th>Due</th></tr>
+            </thead>
+            <tbody>
+              @for (task of memberTasks(); track task.id) {
+                <tr>
+                  <td><span class="muted text-xs">{{ task.key }}</span><br />{{ task.title }}</td>
+                  <td><app-badge [value]="task.priority" /></td>
+                  <td><app-badge [value]="task.status" /></td>
+                  <td [class.text-danger]="task.status !== 'done' && isOverdue(task.dueDate)">
+                    {{ task.dueDate | date: 'MMM d' }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <app-empty-state icon="check" title="No tasks assigned" />
+      }
+    </div>
+
+    <div class="card">
+      <div class="card__header"><h3>Projects</h3></div>
+      @if (memberProjects().length) {
+        <ul class="project-links">
+          @for (p of memberProjects(); track p.id) {
+            <li>
+              <a [routerLink]="['/projects', p.id]">
+                <span class="swatch" [style.background]="p.color"></span>
+                <span>
+                  <strong>{{ p.name }}</strong>
+                  <span class="muted text-xs"> · {{ p.key }}</span>
+                </span>
+                <span class="spacer"></span>
+                <app-badge [value]="p.status" />
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <app-empty-state icon="folder" title="Not assigned to any project" />
+      }
+    </div>
+  </section>
+} @else {
+  <app-empty-state icon="users" title="Member not found" message="This profile does not exist.">
+    <a class="btn" routerLink="/team">Back to team</a>
+  </app-empty-state>
+}

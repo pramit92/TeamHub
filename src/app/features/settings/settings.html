@@ -1,0 +1,143 @@
+<app-page-header title="Settings" subtitle="Manage appearance, workspace behavior and account preferences.">
+  <div actions>
+    <button type="button" class="btn" (click)="resetPreferences()">Reset defaults</button>
+  </div>
+</app-page-header>
+
+<div class="settings-grid">
+  <section class="card stack">
+    <div class="card__header" style="margin-bottom: 0">
+      <h2>Appearance</h2>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Theme</strong>
+        <p class="muted text-xs">Choose light, dark, or match your operating system.</p>
+      </div>
+      <div class="chips" role="radiogroup" aria-label="Theme mode">
+        @for (mode of themeModes; track mode) {
+          <button
+            type="button"
+            class="chip"
+            role="radio"
+            [attr.aria-checked]="theme.mode() === mode"
+            [class.chip--active]="theme.mode() === mode"
+            (click)="theme.mode.set(mode)"
+          >
+            {{ mode | label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Compact density</strong>
+        <p class="muted text-xs">Tighter spacing across cards, tables and forms.</p>
+      </div>
+      <label class="switch">
+        <input
+          type="checkbox"
+          [checked]="prefs.preferences().compactMode"
+          (change)="togglePref('compactMode', $any($event.target).checked)"
+        />
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Collapsed sidebar</strong>
+        <p class="muted text-xs">Keep the left navigation in icon-only mode.</p>
+      </div>
+      <label class="switch">
+        <input
+          type="checkbox"
+          [checked]="prefs.preferences().sidebarCollapsed"
+          (change)="togglePref('sidebarCollapsed', $any($event.target).checked)"
+        />
+      </label>
+    </div>
+  </section>
+
+  <section class="card stack">
+    <div class="card__header" style="margin-bottom: 0">
+      <h2>Board &amp; Notifications</h2>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Show completed column on board</strong>
+        <p class="muted text-xs">Display the Done column on the Kanban board.</p>
+      </div>
+      <label class="switch">
+        <input
+          type="checkbox"
+          [checked]="prefs.preferences().showCompletedTasks"
+          (change)="togglePref('showCompletedTasks', $any($event.target).checked)"
+        />
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Email notifications</strong>
+        <p class="muted text-xs">Notify me when tasks are assigned or moved to review.</p>
+      </div>
+      <label class="switch">
+        <input
+          type="checkbox"
+          [checked]="prefs.preferences().emailNotifications"
+          (change)="togglePref('emailNotifications', $any($event.target).checked)"
+        />
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Weekly digest</strong>
+        <p class="muted text-xs">Receive a Monday summary of project progress.</p>
+      </div>
+      <label class="switch">
+        <input
+          type="checkbox"
+          [checked]="prefs.preferences().weeklyDigest"
+          (change)="togglePref('weeklyDigest', $any($event.target).checked)"
+        />
+      </label>
+    </div>
+  </section>
+
+  @if (auth.currentUser(); as user) {
+    <section class="card stack">
+      <div class="card__header" style="margin-bottom: 0">
+        <h2>Signed-in account</h2>
+      </div>
+      <div class="flex" style="gap: 0.9rem">
+        <app-avatar [name]="user.name" [color]="user.avatarColor" size="md" />
+        <div>
+          <strong>{{ user.name }}</strong>
+          <p class="muted text-xs" style="margin: 0">{{ user.email }} · {{ user.title }}</p>
+        </div>
+        <span class="spacer"></span>
+        <app-badge [value]="user.role" />
+      </div>
+      <div>
+        <button type="button" class="btn btn--danger btn--sm" (click)="auth.logout()">
+          <app-icon name="logout" [size]="15" /> Sign out
+        </button>
+      </div>
+    </section>
+  }
+
+  <section class="card stack">
+    <div class="card__header" style="margin-bottom: 0">
+      <h2>Runtime configuration</h2>
+    </div>
+    <dl class="config-list">
+      <div><dt>App</dt><dd>{{ config.appName }} (v{{ config.version }})</dd></div>
+      <div><dt>Data source</dt><dd>{{ config.useStaticData ? 'Static JSON dataset' : 'REST API' }} (<code>{{ config.apiUrl }}</code>)</dd></div>
+      <div><dt>Simulated latency</dt><dd>{{ config.mockLatencyMs }} ms</dd></div>
+    </dl>
+  </section>
+</div>

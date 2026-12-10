@@ -1,0 +1,45 @@
+<div class="login">
+  <section class="login__hero">
+    <div class="brand"><span class="brand__logo">T</span> TeamHub</div>
+    <h1>Plan, track and ship work together.</h1>
+    <p>Projects, Kanban boards and team insights in one place.</p>
+  </section>
+
+  <section class="login__panel">
+    <form class="card login__card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2>Sign in</h2>
+      <p class="muted text-sm">Use a demo account below to explore the app.</p>
+
+      @if (error(); as message) {
+        <div class="form-error" role="alert">{{ message }}</div>
+      }
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" class="input" type="email" formControlName="email" autocomplete="username" appAutofocus />
+        <app-field-error [control]="form.controls.email" label="Email" />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" class="input" type="password" formControlName="password" autocomplete="current-password" />
+        <app-field-error [control]="form.controls.password" label="Password" />
+      </div>
+
+      <label class="checkbox"><input type="checkbox" formControlName="remember" /> Keep me signed in</label>
+
+      <button type="submit" class="btn btn--primary btn--block" [disabled]="submitting()">
+        {{ submitting() ? 'Signing in…' : 'Sign in' }}
+      </button>
+
+      <div class="demo">
+        <span class="muted text-xs">Demo accounts (password: teamhub123)</span>
+        <div class="chips">
+          @for (account of demoAccounts; track account.email) {
+            <button type="button" class="chip" (click)="fillDemo(account.email)">{{ account.label }}</button>
+          }
+        </div>
+      </div>
+    </form>
+  </section>
+</div>

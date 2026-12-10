@@ -1,0 +1,130 @@
+[
+  {
+    "id": "p1",
+    "key": "WEB",
+    "name": "Website Redesign",
+    "description": "Rebuild the marketing website with the new brand language, improved performance and accessibility (WCAG 2.2 AA).",
+    "status": "active",
+    "color": "#6366f1",
+    "ownerId": "u2",
+    "memberIds": [
+      "u1",
+      "u3",
+      "u4",
+      "u6"
+    ],
+    "tags": [
+      "frontend",
+      "design",
+      "seo"
+    ],
+    "startDate": "2026-10-01",
+    "dueDate": "2027-01-31",
+    "createdAt": "2026-10-01T09:00:00.000Z"
+  },
+  {
+    "id": "p2",
+    "key": "MOB",
+    "name": "Mobile App v2",
+    "description": "Second major version of the customer mobile app with offline support, push notifications and a redesigned onboarding.",
+    "status": "active",
+    "color": "#0ea5e9",
+    "ownerId": "u1",
+    "memberIds": [
+      "u3",
+      "u4",
+      "u5",
+      "u7"
+    ],
+    "tags": [
+      "mobile",
+      "pwa"
+    ],
+    "startDate": "2026-09-15",
+    "dueDate": "2027-03-15",
+    "createdAt": "2026-09-15T09:00:00.000Z"
+  },
+  {
+    "id": "p3",
+    "key": "API",
+    "name": "Public API Platform",
+    "description": "Design and launch a versioned public REST API with developer portal, API keys and usage-based rate limiting.",
+    "status": "planning",
+    "color": "#10b981",
+    "ownerId": "u1",
+    "memberIds": [
+      "u5",
+      "u7",
+      "u8"
+    ],
+    "tags": [
+      "backend",
+      "platform"
+    ],
+    "startDate": "2027-01-05",
+    "dueDate": "2027-05-30",
+    "createdAt": "2027-01-05T09:00:00.000Z"
+  },
+  {
+    "id": "p4",
+    "key": "ANL",
+    "name": "Analytics Dashboard",
+    "description": "Self-service analytics for customers: configurable widgets, scheduled reports and CSV exports.",
+    "status": "active",
+    "color": "#f59e0b",
+    "ownerId": "u2",
+    "memberIds": [
+      "u3",
+      "u5",
+      "u8"
+    ],
+    "tags": [
+      "data",
+      "frontend"
+    ],
+    "startDate": "2026-11-01",
+    "dueDate": "2027-02-28",
+    "createdAt": "2026-11-01T09:00:00.000Z"
+  },
+  {
+    "id": "p5",
+    "key": "QA",
+    "name": "Test Automation Suite",
+    "description": "End-to-end and visual regression test suite running on every pull request.",
+    "status": "on-hold",
+    "color": "#ef4444",
+    "ownerId": "u6",
+    "memberIds": [
+      "u3",
+      "u6",
+      "u7"
+    ],
+    "tags": [
+      "quality",
+      "ci"
+    ],
+    "startDate": "2026-08-01",
+    "dueDate": "2027-01-15",
+    "createdAt": "2026-08-01T09:00:00.000Z"
+  },
+  {
+    "id": "p6",
+    "key": "OPS",
+    "name": "Cloud Migration",
+    "description": "Migrate legacy VM workloads to managed Kubernetes with infrastructure as code.",
+    "status": "completed",
+    "color": "#8b5cf6",
+    "ownerId": "u7",
+    "memberIds": [
+      "u1",
+      "u5",
+      "u7"
+    ],
+    "tags": [
+      "infrastructure"
+    ],
+    "startDate": "2026-06-01",
+    "dueDate": "2026-11-15",
+    "createdAt": "2026-06-01T09:00:00.000Z"
+  }
+]

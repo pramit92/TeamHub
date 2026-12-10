@@ -1,0 +1,75 @@
+.shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+
+  &__sidebar {
+    flex-shrink: 0;
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__content {
+    flex: 1;
+    overflow-y: auto;
+    padding: calc(var(--space) * 1.75);
+  }
+
+  &__backdrop {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    &__sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 200;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+    }
+
+    &--mobile-open &__sidebar {
+      transform: none;
+    }
+
+    &--mobile-open &__backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgb(0 0 0 / 40%);
+    }
+
+    &__content {
+      padding: var(--space);
+    }
+  }
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1000;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: progress 1s infinite ease-in-out;
+}
+
+@keyframes progress {
+  from {
+    background-position: -50% 0;
+  }
+
+  to {
+    background-position: 150% 0;
+  }
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "u1",
+    "name": "Pramit Das",
+    "email": "pramit@teamhub.io",
+    "role": "admin",
+    "title": "Engineering Lead",
+    "department": "Engineering",
+    "avatarColor": "#6366f1",
+    "location": "Kolkata, IN",
+    "joinedAt": "2022-03-14",
+    "skills": [
+      "Angular",
+      "TypeScript",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "u2",
+    "name": "Ananya Sharma",
+    "email": "ananya@teamhub.io",
+    "role": "manager",
+    "title": "Product Manager",
+    "department": "Product",
+    "avatarColor": "#ec4899",
+    "location": "Bengaluru, IN",
+    "joinedAt": "2021-07-01",
+    "skills": [
+      "Roadmapping",
+      "Analytics",
+      "Agile"
+    ]
+  },
+  {
+    "id": "u3",
+    "name": "Rahul Verma",
+    "email": "rahul@teamhub.io",
+    "role": "member",
+    "title": "Frontend Engineer",
+    "department": "Engineering",
+    "avatarColor": "#0ea5e9",
+    "location": "Pune, IN",
+    "joinedAt": "2023-01-09",
+    "skills": [
+      "Angular",
+      "RxJS",
+      "CSS"
+    ]
+  },
+  {
+    "id": "u4",
+    "name": "Sofia Martinez",
+    "email": "sofia@teamhub.io",
+    "role": "member",
+    "title": "UX Designer",
+    "department": "Design",
+    "avatarColor": "#f59e0b",
+    "location": "Madrid, ES",
+    "joinedAt": "2022-10-17",
+    "skills": [
+      "Figma",
+      "Design Systems",
+      "Research"
+    ]
+  },
+  {
+    "id": "u5",
+    "name": "Kenji Tanaka",
+    "email": "kenji@teamhub.io",
+    "role": "member",
+    "title": "Backend Engineer",
+    "department": "Engineering",
+    "avatarColor": "#10b981",
+    "location": "Tokyo, JP",
+    "joinedAt": "2021-11-22",
+    "skills": [
+      "Node.js",
+      "PostgreSQL",
+      "APIs"
+    ]
+  },
+  {
+    "id": "u6",
+    "name": "Priya Nair",
+    "email": "priya@teamhub.io",
+    "role": "manager",
+    "title": "QA Lead",
+    "department": "Quality",
+    "avatarColor": "#8b5cf6",
+    "location": "Chennai, IN",
+    "joinedAt": "2020-05-04",
+    "skills": [
+      "Playwright",
+      "Test Strategy",
+      "CI"
+    ]
+  },
+  {
+    "id": "u7",
+    "name": "Liam O'Connor",
+    "email": "liam@teamhub.io",
+    "role": "member",
+    "title": "DevOps Engineer",
+    "department": "Engineering",
+    "avatarColor": "#14b8a6",
+    "location": "Dublin, IE",
+    "joinedAt": "2023-06-12",
+    "skills": [
+      "Kubernetes",
+      "Terraform",
+      "AWS"
+    ]
+  },
+  {
+    "id": "u8",
+    "name": "Amara Okafor",
+    "email": "amara@teamhub.io",
+    "role": "member",
+    "title": "Data Analyst",
+    "department": "Analytics",
+    "avatarColor": "#ef4444",
+    "location": "Lagos, NG",
+    "joinedAt": "2024-02-19",
+    "skills": [
+      "SQL",
+      "Python",
+      "Visualization"
+    ]
+  }
+]

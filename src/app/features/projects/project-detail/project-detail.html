@@ -1,0 +1,94 @@
+@if (project(); as p) {
+  <app-page-header [title]="p.name" [subtitle]="p.description">
+    <a breadcrumb routerLink="/projects" class="breadcrumb text-sm"><app-icon name="arrow-left" [size]="14" /> Projects</a>
+    <div actions>
+      <a class="btn" routerLink="/board" [queryParams]="{ project: p.id }"><app-icon name="board" [size]="16" /> Board</a>
+      <ng-container *appHasRole="['admin', 'manager']">
+        <a class="btn" [routerLink]="['edit']"><app-icon name="edit" [size]="16" /> Edit</a>
+        <button type="button" class="btn btn--danger" (click)="deleteProject(p)"><app-icon name="trash" [size]="16" /> Delete</button>
+      </ng-container>
+    </div>
+  </app-page-header>
+
+  <div class="meta card">
+    <div><span class="muted text-xs">Key</span><strong [style.color]="p.color">{{ p.key }}</strong></div>
+    <div><span class="muted text-xs">Status</span><app-badge [value]="p.status" /></div>
+    <div>
+      <span class="muted text-xs">Owner</span>
+      @if (owner(); as o) {
+        <span class="flex"><app-avatar [name]="o.name" [color]="o.avatarColor" size="xs" /> {{ o.name }}</span>
+      }
+    </div>
+    <div><span class="muted text-xs">Timeline</span>{{ p.startDate | date: 'MMM d' }} → {{ p.dueDate | date: 'MMM d, y' }}</div>
+    <div class="meta__progress">
+      <span class="muted text-xs">Progress · {{ progress().percent }}%</span>
+      <app-progress-bar [value]="progress().percent" [color]="p.color" />
+    </div>
+  </div>
+
+  <section class="grid grid--stats mt">
+    <app-stat-card label="Total tasks" [value]="progress().total" icon="board" [accent]="p.color" />
+    <app-stat-card label="Completed" [value]="progress().done" icon="check" accent="#10b981" />
+    <app-stat-card label="Story points" [value]="points()" icon="activity" accent="#8b5cf6" />
+    <app-stat-card label="Members" [value]="members().length" icon="users" accent="#0ea5e9" />
+  </section>
+
+  <div class="card mt">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" [class.active]="tab() === 'tasks'" (click)="tab.set('tasks')">Tasks</button>
+      <button type="button" role="tab" [class.active]="tab() === 'members'" (click)="tab.set('members')">Members</button>
+      <button type="button" role="tab" [class.active]="tab() === 'activity'" (click)="tab.set('activity')">Activity</button>
+    </div>
+
+    @switch (tab()) {
+      @case ('tasks') {
+        @if (projectTasks().length) {
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Key</th><th>Title</th><th>Status</th><th>Priority</th><th>Assignee</th><th>Due</th></tr>
+              </thead>
+              <tbody>
+                @for (task of projectTasks(); track task.id) {
+                  @let assignee = users.byId(task.assigneeId);
+                  <tr>
+                    <td class="muted">{{ task.key }}</td>
+                    <td>{{ task.title }}</td>
+                    <td><app-badge [value]="task.status" /></td>
+                    <td><app-badge [value]="task.priority" /></td>
+                    <td>
+                      @if (assignee) {
+                        <span class="flex"><app-avatar [name]="assignee.name" [color]="assignee.avatarColor" size="xs" /> {{ assignee.name }}</span>
+                      } @else {
+                        <span class="muted">Unassigned</span>
+                      }
+                    </td>
+                    <td [class.text-danger]="task.status !== 'done' && isOverdue(task.dueDate)">{{ task.dueDate | date: 'MMM d' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <app-empty-state icon="board" title="No tasks yet" message="Create the first task from the board." />
+        }
+      }
+      @case ('members') {
+        <ul class="members">
+          @for (m of members(); track m.id) {
+            <li>
+              <a [routerLink]="['/team', m.id]" class="flex">
+                <app-avatar [name]="m.name" [color]="m.avatarColor" />
+                <span><strong>{{ m.name }}</strong><br /><span class="muted text-xs">{{ m.title }}</span></span>
+              </a>
+              <span class="badge badge--{{ m.role }}">{{ m.role | label }}</span>
+            </li>
+          }
+        </ul>
+      }
+      @case ('activity') {
+        <app-activity-feed [activities]="activity()" />
+      }
+    }
+  </div>
+}

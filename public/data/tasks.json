@@ -1,0 +1,544 @@
+[
+  {
+    "id": "t1",
+    "key": "WEB-1",
+    "projectId": "p1",
+    "title": "Define new design tokens",
+    "description": "Define new design tokens. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "done",
+    "priority": "high",
+    "assigneeId": "u4",
+    "reporterId": "u2",
+    "estimate": 5,
+    "tags": [
+      "design"
+    ],
+    "dueDate": "2026-10-20",
+    "createdAt": "2026-10-02T10:00:00.000Z",
+    "updatedAt": "2026-10-02T10:00:00.000Z"
+  },
+  {
+    "id": "t2",
+    "key": "WEB-2",
+    "projectId": "p1",
+    "title": "Build responsive navigation",
+    "description": "Build responsive navigation. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "done",
+    "priority": "medium",
+    "assigneeId": "u3",
+    "reporterId": "u2",
+    "estimate": 3,
+    "tags": [
+      "frontend"
+    ],
+    "dueDate": "2026-11-05",
+    "createdAt": "2026-10-10T10:00:00.000Z",
+    "updatedAt": "2026-10-10T10:00:00.000Z"
+  },
+  {
+    "id": "t3",
+    "key": "WEB-3",
+    "projectId": "p1",
+    "title": "Homepage hero section",
+    "description": "Homepage hero section. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "review",
+    "priority": "high",
+    "assigneeId": "u3",
+    "reporterId": "u4",
+    "estimate": 5,
+    "tags": [
+      "frontend"
+    ],
+    "dueDate": "2026-12-12",
+    "createdAt": "2026-11-01T10:00:00.000Z",
+    "updatedAt": "2026-11-01T10:00:00.000Z"
+  },
+  {
+    "id": "t4",
+    "key": "WEB-4",
+    "projectId": "p1",
+    "title": "Accessibility audit",
+    "description": "Accessibility audit. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "in-progress",
+    "priority": "critical",
+    "assigneeId": "u6",
+    "reporterId": "u1",
+    "estimate": 8,
+    "tags": [
+      "a11y",
+      "quality"
+    ],
+    "dueDate": "2026-12-08",
+    "createdAt": "2026-11-12T10:00:00.000Z",
+    "updatedAt": "2026-11-12T10:00:00.000Z"
+  },
+  {
+    "id": "t5",
+    "key": "WEB-5",
+    "projectId": "p1",
+    "title": "Migrate blog to new CMS",
+    "description": "Migrate blog to new CMS. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "medium",
+    "assigneeId": "u1",
+    "reporterId": "u2",
+    "estimate": 8,
+    "tags": [
+      "backend"
+    ],
+    "dueDate": "2027-01-10",
+    "createdAt": "2026-11-20T10:00:00.000Z",
+    "updatedAt": "2026-11-20T10:00:00.000Z"
+  },
+  {
+    "id": "t6",
+    "key": "WEB-6",
+    "projectId": "p1",
+    "title": "SEO meta & structured data",
+    "description": "SEO meta & structured data. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "low",
+    "assigneeId": "u3",
+    "reporterId": "u2",
+    "estimate": 2,
+    "tags": [
+      "seo"
+    ],
+    "dueDate": "2027-01-20",
+    "createdAt": "2026-11-25T10:00:00.000Z",
+    "updatedAt": "2026-11-25T10:00:00.000Z"
+  },
+  {
+    "id": "t7",
+    "key": "WEB-7",
+    "projectId": "p1",
+    "title": "Image optimisation pipeline",
+    "description": "Image optimisation pipeline. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "in-progress",
+    "priority": "medium",
+    "assigneeId": "u1",
+    "reporterId": "u1",
+    "estimate": 3,
+    "tags": [
+      "performance"
+    ],
+    "dueDate": "2026-12-18",
+    "createdAt": "2026-11-28T10:00:00.000Z",
+    "updatedAt": "2026-11-28T10:00:00.000Z"
+  },
+  {
+    "id": "t8",
+    "key": "MOB-1",
+    "projectId": "p2",
+    "title": "Offline sync engine",
+    "description": "Offline sync engine. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "in-progress",
+    "priority": "critical",
+    "assigneeId": "u5",
+    "reporterId": "u1",
+    "estimate": 13,
+    "tags": [
+      "backend",
+      "offline"
+    ],
+    "dueDate": "2026-12-20",
+    "createdAt": "2026-09-20T10:00:00.000Z",
+    "updatedAt": "2026-09-20T10:00:00.000Z"
+  },
+  {
+    "id": "t9",
+    "key": "MOB-2",
+    "projectId": "p2",
+    "title": "Push notification service",
+    "description": "Push notification service. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "high",
+    "assigneeId": "u7",
+    "reporterId": "u1",
+    "estimate": 8,
+    "tags": [
+      "infrastructure"
+    ],
+    "dueDate": "2027-01-15",
+    "createdAt": "2026-10-01T10:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z"
+  },
+  {
+    "id": "t10",
+    "key": "MOB-3",
+    "projectId": "p2",
+    "title": "Onboarding flow redesign",
+    "description": "Onboarding flow redesign. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "done",
+    "priority": "high",
+    "assigneeId": "u4",
+    "reporterId": "u1",
+    "estimate": 5,
+    "tags": [
+      "design"
+    ],
+    "dueDate": "2026-11-10",
+    "createdAt": "2026-09-25T10:00:00.000Z",
+    "updatedAt": "2026-09-25T10:00:00.000Z"
+  },
+  {
+    "id": "t11",
+    "key": "MOB-4",
+    "projectId": "p2",
+    "title": "Implement onboarding screens",
+    "description": "Implement onboarding screens. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "review",
+    "priority": "medium",
+    "assigneeId": "u3",
+    "reporterId": "u4",
+    "estimate": 5,
+    "tags": [
+      "frontend"
+    ],
+    "dueDate": "2026-12-15",
+    "createdAt": "2026-11-11T10:00:00.000Z",
+    "updatedAt": "2026-11-11T10:00:00.000Z"
+  },
+  {
+    "id": "t12",
+    "key": "MOB-5",
+    "projectId": "p2",
+    "title": "Biometric login",
+    "description": "Biometric login. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "medium",
+    "assigneeId": "u3",
+    "reporterId": "u1",
+    "estimate": 5,
+    "tags": [
+      "security"
+    ],
+    "dueDate": "2027-02-01",
+    "createdAt": "2026-11-18T10:00:00.000Z",
+    "updatedAt": "2026-11-18T10:00:00.000Z"
+  },
+  {
+    "id": "t13",
+    "key": "MOB-6",
+    "projectId": "p2",
+    "title": "Crash reporting integration",
+    "description": "Crash reporting integration. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "done",
+    "priority": "low",
+    "assigneeId": "u7",
+    "reporterId": "u5",
+    "estimate": 2,
+    "tags": [
+      "monitoring"
+    ],
+    "dueDate": "2026-10-30",
+    "createdAt": "2026-10-05T10:00:00.000Z",
+    "updatedAt": "2026-10-05T10:00:00.000Z"
+  },
+  {
+    "id": "t14",
+    "key": "MOB-7",
+    "projectId": "p2",
+    "title": "App store assets",
+    "description": "App store assets. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "low",
+    "assigneeId": "u4",
+    "reporterId": "u1",
+    "estimate": 2,
+    "tags": [
+      "design"
+    ],
+    "dueDate": "2027-03-01",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "t15",
+    "key": "API-1",
+    "projectId": "p3",
+    "title": "API style guide",
+    "description": "API style guide. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "in-progress",
+    "priority": "high",
+    "assigneeId": "u5",
+    "reporterId": "u1",
+    "estimate": 3,
+    "tags": [
+      "docs"
+    ],
+    "dueDate": "2027-01-10",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "t16",
+    "key": "API-2",
+    "projectId": "p3",
+    "title": "Rate limiting strategy",
+    "description": "Rate limiting strategy. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "high",
+    "assigneeId": "u7",
+    "reporterId": "u1",
+    "estimate": 5,
+    "tags": [
+      "platform"
+    ],
+    "dueDate": "2027-01-25",
+    "createdAt": "2026-12-02T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:00:00.000Z"
+  },
+  {
+    "id": "t17",
+    "key": "API-3",
+    "projectId": "p3",
+    "title": "Developer portal wireframes",
+    "description": "Developer portal wireframes. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "medium",
+    "assigneeId": null,
+    "reporterId": "u1",
+    "estimate": 3,
+    "tags": [
+      "design"
+    ],
+    "dueDate": "2027-02-05",
+    "createdAt": "2026-12-03T10:00:00.000Z",
+    "updatedAt": "2026-12-03T10:00:00.000Z"
+  },
+  {
+    "id": "t18",
+    "key": "API-4",
+    "projectId": "p3",
+    "title": "Usage metrics schema",
+    "description": "Usage metrics schema. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "medium",
+    "assigneeId": "u8",
+    "reporterId": "u5",
+    "estimate": 3,
+    "tags": [
+      "data"
+    ],
+    "dueDate": "2027-02-10",
+    "createdAt": "2026-12-04T10:00:00.000Z",
+    "updatedAt": "2026-12-04T10:00:00.000Z"
+  },
+  {
+    "id": "t19",
+    "key": "ANL-1",
+    "projectId": "p4",
+    "title": "Widget framework",
+    "description": "Widget framework. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "in-progress",
+    "priority": "high",
+    "assigneeId": "u3",
+    "reporterId": "u2",
+    "estimate": 8,
+    "tags": [
+      "frontend"
+    ],
+    "dueDate": "2026-12-22",
+    "createdAt": "2026-11-03T10:00:00.000Z",
+    "updatedAt": "2026-11-03T10:00:00.000Z"
+  },
+  {
+    "id": "t20",
+    "key": "ANL-2",
+    "projectId": "p4",
+    "title": "Report scheduling backend",
+    "description": "Report scheduling backend. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "medium",
+    "assigneeId": "u5",
+    "reporterId": "u2",
+    "estimate": 8,
+    "tags": [
+      "backend"
+    ],
+    "dueDate": "2027-01-18",
+    "createdAt": "2026-11-05T10:00:00.000Z",
+    "updatedAt": "2026-11-05T10:00:00.000Z"
+  },
+  {
+    "id": "t21",
+    "key": "ANL-3",
+    "projectId": "p4",
+    "title": "KPI definitions workshop",
+    "description": "KPI definitions workshop. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "done",
+    "priority": "medium",
+    "assigneeId": "u8",
+    "reporterId": "u2",
+    "estimate": 2,
+    "tags": [
+      "data"
+    ],
+    "dueDate": "2026-11-15",
+    "createdAt": "2026-11-02T10:00:00.000Z",
+    "updatedAt": "2026-11-02T10:00:00.000Z"
+  },
+  {
+    "id": "t22",
+    "key": "ANL-4",
+    "projectId": "p4",
+    "title": "CSV export",
+    "description": "CSV export. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "review",
+    "priority": "low",
+    "assigneeId": "u5",
+    "reporterId": "u8",
+    "estimate": 3,
+    "tags": [
+      "backend"
+    ],
+    "dueDate": "2026-12-10",
+    "createdAt": "2026-11-20T10:00:00.000Z",
+    "updatedAt": "2026-11-20T10:00:00.000Z"
+  },
+  {
+    "id": "t23",
+    "key": "ANL-5",
+    "projectId": "p4",
+    "title": "Data warehouse views",
+    "description": "Data warehouse views. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "in-progress",
+    "priority": "critical",
+    "assigneeId": "u8",
+    "reporterId": "u2",
+    "estimate": 5,
+    "tags": [
+      "data"
+    ],
+    "dueDate": "2026-12-05",
+    "createdAt": "2026-11-08T10:00:00.000Z",
+    "updatedAt": "2026-11-08T10:00:00.000Z"
+  },
+  {
+    "id": "t24",
+    "key": "QA-1",
+    "projectId": "p5",
+    "title": "Choose E2E framework",
+    "description": "Choose E2E framework. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "done",
+    "priority": "medium",
+    "assigneeId": "u6",
+    "reporterId": "u6",
+    "estimate": 2,
+    "tags": [
+      "quality"
+    ],
+    "dueDate": "2026-08-20",
+    "createdAt": "2026-08-02T10:00:00.000Z",
+    "updatedAt": "2026-08-02T10:00:00.000Z"
+  },
+  {
+    "id": "t25",
+    "key": "QA-2",
+    "projectId": "p5",
+    "title": "Visual regression baseline",
+    "description": "Visual regression baseline. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "medium",
+    "assigneeId": "u3",
+    "reporterId": "u6",
+    "estimate": 5,
+    "tags": [
+      "quality"
+    ],
+    "dueDate": "2027-01-10",
+    "createdAt": "2026-09-01T10:00:00.000Z",
+    "updatedAt": "2026-09-01T10:00:00.000Z"
+  },
+  {
+    "id": "t26",
+    "key": "QA-3",
+    "projectId": "p5",
+    "title": "Parallelise CI test runs",
+    "description": "Parallelise CI test runs. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "todo",
+    "priority": "high",
+    "assigneeId": "u7",
+    "reporterId": "u6",
+    "estimate": 5,
+    "tags": [
+      "ci"
+    ],
+    "dueDate": "2027-01-12",
+    "createdAt": "2026-09-10T10:00:00.000Z",
+    "updatedAt": "2026-09-10T10:00:00.000Z"
+  },
+  {
+    "id": "t27",
+    "key": "OPS-1",
+    "projectId": "p6",
+    "title": "Terraform base modules",
+    "description": "Terraform base modules. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "done",
+    "priority": "high",
+    "assigneeId": "u7",
+    "reporterId": "u7",
+    "estimate": 8,
+    "tags": [
+      "infrastructure"
+    ],
+    "dueDate": "2026-07-15",
+    "createdAt": "2026-06-03T10:00:00.000Z",
+    "updatedAt": "2026-06-03T10:00:00.000Z"
+  },
+  {
+    "id": "t28",
+    "key": "OPS-2",
+    "projectId": "p6",
+    "title": "Migrate auth service",
+    "description": "Migrate auth service. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "done",
+    "priority": "critical",
+    "assigneeId": "u5",
+    "reporterId": "u7",
+    "estimate": 8,
+    "tags": [
+      "backend"
+    ],
+    "dueDate": "2026-09-01",
+    "createdAt": "2026-06-20T10:00:00.000Z",
+    "updatedAt": "2026-06-20T10:00:00.000Z"
+  },
+  {
+    "id": "t29",
+    "key": "OPS-3",
+    "projectId": "p6",
+    "title": "Cut-over runbook",
+    "description": "Cut-over runbook. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "done",
+    "priority": "medium",
+    "assigneeId": "u1",
+    "reporterId": "u7",
+    "estimate": 3,
+    "tags": [
+      "docs"
+    ],
+    "dueDate": "2026-10-25",
+    "createdAt": "2026-09-15T10:00:00.000Z",
+    "updatedAt": "2026-09-15T10:00:00.000Z"
+  },
+  {
+    "id": "t30",
+    "key": "OPS-4",
+    "projectId": "p6",
+    "title": "Decommission legacy VMs",
+    "description": "Decommission legacy VMs. Acceptance criteria are tracked in the linked spec; coordinate with the reporter before moving to review.",
+    "status": "done",
+    "priority": "low",
+    "assigneeId": "u7",
+    "reporterId": "u7",
+    "estimate": 2,
+    "tags": [
+      "infrastructure"
+    ],
+    "dueDate": "2026-11-12",
+    "createdAt": "2026-10-30T10:00:00.000Z",
+    "updatedAt": "2026-10-30T10:00:00.000Z"
+  }
+]

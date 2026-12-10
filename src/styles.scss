@@ -1,1 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+// Global stylesheet: design tokens + base + reusable component classes.
+// Component-specific styles live next to their components.
+@use 'tokens';
+@use 'base';
+@use 'components';
+@use 'utilities';

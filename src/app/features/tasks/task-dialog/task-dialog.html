@@ -1,0 +1,103 @@
+<div class="dialog">
+  <div class="flex" style="margin-bottom: 1rem">
+    <h2 class="dialog__title" style="margin: 0">
+      {{ isEdit ? data.task!.key + ' · Edit task' : 'New task' }}
+    </h2>
+    <span class="spacer"></span>
+    <button type="button" class="btn-icon" (click)="ref.close(false)" aria-label="Close dialog">
+      <app-icon name="x" />
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-grid">
+      <div class="field field--full">
+        <label for="task-title">Title</label>
+        <input
+          id="task-title"
+          class="input"
+          type="text"
+          formControlName="title"
+          placeholder="Short, actionable summary"
+          appAutofocus
+        />
+        <app-field-error [control]="form.controls.title" label="Title" />
+      </div>
+
+      <div class="field field--full">
+        <label for="task-desc">Description</label>
+        <textarea
+          id="task-desc"
+          class="textarea"
+          formControlName="description"
+          placeholder="Context, acceptance criteria, links…"
+        ></textarea>
+        <app-field-error [control]="form.controls.description" label="Description" />
+      </div>
+
+      <div class="field">
+        <label for="task-project">Project</label>
+        <select id="task-project" class="select" formControlName="projectId">
+          @for (p of projects.entities(); track p.id) {
+            <option [value]="p.id">{{ p.key }} — {{ p.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="task-assignee">Assignee</label>
+        <select id="task-assignee" class="select" formControlName="assigneeId">
+          <option value="">Unassigned</option>
+          @for (u of users.sortedByName(); track u.id) {
+            <option [value]="u.id">{{ u.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="task-status">Status</label>
+        <select id="task-status" class="select" formControlName="status">
+          @for (s of statuses; track s) {
+            <option [value]="s">{{ s | label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="task-priority">Priority</label>
+        <select id="task-priority" class="select" formControlName="priority">
+          @for (p of priorities; track p) {
+            <option [value]="p">{{ p | label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="task-estimate">Story points (1–21)</label>
+        <input id="task-estimate" class="input" type="number" min="1" max="21" formControlName="estimate" />
+        <app-field-error [control]="form.controls.estimate" label="Estimate" />
+      </div>
+
+      <div class="field">
+        <label for="task-due">Due date</label>
+        <input id="task-due" class="input" type="date" formControlName="dueDate" />
+      </div>
+
+      <div class="field field--full">
+        <label for="task-tags">Tags (comma separated)</label>
+        <input id="task-tags" class="input" type="text" formControlName="tags" placeholder="frontend, security, q1" />
+      </div>
+    </div>
+
+    <div class="dialog__actions">
+      @if (isEdit) {
+        <button type="button" class="btn btn--danger" (click)="deleteTask()">
+          <app-icon name="trash" [size]="15" /> Delete
+        </button>
+        <span class="spacer"></span>
+      }
+      <button type="button" class="btn btn--ghost" (click)="ref.close(false)">Cancel</button>
+      <button type="submit" class="btn btn--primary">{{ isEdit ? 'Save changes' : 'Create task' }}</button>
+    </div>
+  </form>
+</div>
